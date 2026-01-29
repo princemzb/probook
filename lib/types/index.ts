@@ -122,16 +122,21 @@ export interface Client {
   id: string;
   tenant_id: string;
   name: string;
-  email: string;
+  email: string | null;
   phone: string | null;
   address: string | null;
+  city: string | null;
+  postal_code: string | null;
+  country: string;
   company: string | null;
   notes: string | null;
+  tags: string[];
+  source: string | null;
   created_at: string;
   updated_at: string;
 }
 
-export type AppointmentStatus = 'pending' | 'confirmed' | 'cancelled';
+export type AppointmentStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
 
 export interface Appointment {
   id: string;
@@ -156,6 +161,30 @@ export interface Photo {
   url: string;
   alt: string;
   category: string | null;
+  display_order: number;
+  created_at: string;
+}
+
+// ============================================
+// Types Témoignages (module: temoignages)
+// ============================================
+
+export type TestimonialStatus = 'pending' | 'approved' | 'rejected';
+
+export interface Testimonial {
+  id: string;
+  tenant_id: string;
+  client_id: string | null;
+  author_name: string;
+  author_email: string | null;
+  author_company: string | null;
+  author_photo_url: string | null;
+  content: string;
+  rating: number | null;
+  status: TestimonialStatus;
+  moderated_at: string | null;
+  moderated_by: string | null;
+  is_featured: boolean;
   display_order: number;
   created_at: string;
 }
