@@ -9,10 +9,13 @@ const ROOT_DOMAIN = process.env.NEXT_PUBLIC_APP_DOMAIN || 'probook.fr';
 const RESERVED_SUBDOMAINS = ['www', 'app', 'api', 'admin', 'super-admin'];
 
 // Routes publiques (pas de vérification auth)
-const PUBLIC_ROUTES = ['/', '/pricing', '/features', '/contact', '/auth'];
+const PUBLIC_ROUTES = ['/', '/pricing', '/features', '/contact'];
 
 // Routes de la plateforme (pas des tenants)
 const PLATFORM_ROUTES = ['/auth', '/onboarding', '/super-admin'];
+
+// Routes auth (rediriger si déjà connecté)
+const AUTH_ROUTES = ['/auth/login', '/auth/register', '/auth/forgot-password'];
 
 /**
  * Extrait le sous-domaine depuis le hostname
@@ -71,6 +74,13 @@ function isPlatformRoute(pathname: string): boolean {
   return PLATFORM_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
 }
 
+/**
+ * Vérifie si c'est une route d'authentification
+ */
+function isAuthRoute(pathname: string): boolean {
+  return AUTH_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
 export async function middleware(request: NextRequest) {
   const hostname = request.headers.get('host') || '';
   const pathname = request.nextUrl.pathname;
@@ -104,7 +114,28 @@ export async function middleware(request: NextRequest) {
 
   // === LOGIQUE DE ROUTING ===
 
-  // 1. Routes plateforme (auth, onboarding, super-admin)
+  // 1. Routes d'authentification - rediriger si déjà connecté
+  if (isAuthRoute(pathname) && user) {
+    // Récupérer le tenant de l'utilisateur via requête Supabase
+    const { supabase } = await updateSession(request);
+    const { data: tenantUser } = await (supabase
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      .from('tenant_users') as any)
+      .select('tenant:tenants(slug)')
+      .eq('user_id', user.id)
+      .not('accepted_at', 'is', null)
+      .single();
+
+    if (tenantUser?.tenant?.slug) {
+      // A un tenant, rediriger vers son dashboard
+      return NextResponse.redirect(new URL(`/${tenantUser.tenant.slug}/admin`, request.url));
+    } else {
+      // Pas de tenant, rediriger vers onboarding
+      return NextResponse.redirect(new URL('/onboarding', request.url));
+    }
+  }
+
+  // 2. Routes plateforme (auth, onboarding, super-admin)
   if (isPlatformRoute(pathname)) {
     // Super-admin nécessite authentification
     if (pathname.startsWith('/super-admin')) {
@@ -113,6 +144,14 @@ export async function middleware(request: NextRequest) {
       }
       // TODO: Vérifier si l'utilisateur est super-admin
     }
+
+    // Onboarding nécessite authentification
+    if (pathname.startsWith('/onboarding')) {
+      if (!user) {
+        return NextResponse.redirect(new URL('/auth/login', request.url));
+      }
+    }
+
     return response;
   }
 

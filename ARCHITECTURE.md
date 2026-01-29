@@ -634,14 +634,32 @@ Push → Lint → TypeCheck → Tests Unit → Tests E2E → Build → Deploy
 
 ## Changelog
 
-### Version 1.0 (Janvier 2026)
+### Version 1.2 (Janvier 2026) - Phase 2 : Auth & Onboarding
+
+- **Authentification** : Pages login, register, forgot-password avec Supabase Auth
+- **Callback OAuth** : Gestion des redirections post-authentification
+- **Onboarding** : Wizard multi-étapes (choix profession, configuration tenant)
+- **Dashboard admin** : Page d'accueil tenant avec statistiques
+- **Middleware** : Protection des routes, redirection intelligente selon état utilisateur
+- **Composants UI** : Button, Input, Card, Alert
+- **Server Actions** : auth.actions.ts, onboarding.actions.ts
+
+### Version 1.1 (Janvier 2026) - Phase 1 : Fondations Multi-Tenant
+
+- Migrations Supabase (001-013) : professions, modules, tenants, clients, appointments, etc.
+- Politiques RLS pour isolation des données
+- TenantProvider et hooks (useTenant, useHasModule)
+- Clients Supabase (server, client, middleware)
+- Middleware de résolution tenant par sous-domaine
+
+### Version 1.0 (Janvier 2026) - Phase 0 : Setup
 
 - Setup initial du projet
 - Configuration Next.js 16 + TypeScript strict
 - Configuration tests (Vitest + Playwright)
-- Structure multi-tenant definie
+- Structure multi-tenant définie
 - Documentation architecture
 
 ---
 
-**Document maintenu par l'equipe ProBook**
+**Document maintenu par l'équipe ProBook**

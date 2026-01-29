@@ -55,6 +55,7 @@
     "eslint-config-next": "16.1.6",
     "jsdom": "^27.4.0",
     "prettier": "^3.8.1",
+    "supabase": "^2.72.9",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.0.18"
