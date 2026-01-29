@@ -54,8 +54,7 @@ export const PROFESSION_CATEGORIES = {
   GENERAL: 'general',
 } as const;
 
-export type ProfessionCategory =
-  (typeof PROFESSION_CATEGORIES)[keyof typeof PROFESSION_CATEGORIES];
+export type ProfessionCategory = (typeof PROFESSION_CATEGORIES)[keyof typeof PROFESSION_CATEGORIES];
 
 // ============================================
 // Statuts

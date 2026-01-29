@@ -125,21 +125,21 @@
 
 ## 2. Stack Technique
 
-| Composant | Technologie | Version |
-|-----------|-------------|---------|
-| Framework | Next.js | 16.x |
-| Language | TypeScript | 5.x (strict) |
-| UI | Tailwind CSS | 4.x |
-| Components | Radix UI | Latest |
-| BDD | Supabase (PostgreSQL) | - |
-| Auth | Supabase Auth | - |
-| Storage | Supabase Storage | - |
-| Paiement | Stripe Billing | - |
-| Email | Resend | - |
-| Tests Unit | Vitest | 4.x |
-| Tests E2E | Playwright | 1.x |
-| CI/CD | GitHub Actions | - |
-| Hosting | Vercel | - |
+| Composant  | Technologie           | Version      |
+| ---------- | --------------------- | ------------ |
+| Framework  | Next.js               | 16.x         |
+| Language   | TypeScript            | 5.x (strict) |
+| UI         | Tailwind CSS          | 4.x          |
+| Components | Radix UI              | Latest       |
+| BDD        | Supabase (PostgreSQL) | -            |
+| Auth       | Supabase Auth         | -            |
+| Storage    | Supabase Storage      | -            |
+| Paiement   | Stripe Billing        | -            |
+| Email      | Resend                | -            |
+| Tests Unit | Vitest                | 4.x          |
+| Tests E2E  | Playwright            | 1.x          |
+| CI/CD      | GitHub Actions        | -            |
+| Hosting    | Vercel                | -            |
 
 ---
 
@@ -214,7 +214,7 @@ export function useTenant(): Tenant {
 // lib/hooks/use-modules.ts
 export function useHasModule(moduleSlug: ModuleSlug): boolean {
   const { modules } = useTenant();
-  return modules.some(m => m.slug === moduleSlug && m.is_active);
+  return modules.some((m) => m.slug === moduleSlug && m.is_active);
 }
 ```
 
@@ -523,12 +523,12 @@ export function AdminSidebar() {
 
 ### 7.2 Roles
 
-| Role | Description | Permissions |
-|------|-------------|-------------|
-| super_admin | Administrateur ProBook | Tout |
-| owner | Proprietaire du tenant | Tout sur son tenant |
-| admin | Admin du tenant | Tout sauf facturation |
-| staff | Employe | Selon configuration |
+| Role        | Description            | Permissions           |
+| ----------- | ---------------------- | --------------------- |
+| super_admin | Administrateur ProBook | Tout                  |
+| owner       | Proprietaire du tenant | Tout sur son tenant   |
+| admin       | Admin du tenant        | Tout sauf facturation |
+| staff       | Employe                | Selon configuration   |
 
 ---
 
@@ -589,13 +589,13 @@ pnpm test:e2e:ui       # Interface Playwright
 
 ### 9.3 Couverture Cible
 
-| Type | Couverture cible |
-|------|------------------|
-| Services | > 90% |
-| Actions | > 80% |
-| Hooks | > 80% |
-| Components | > 70% |
-| E2E | Parcours critiques |
+| Type       | Couverture cible   |
+| ---------- | ------------------ |
+| Services   | > 90%              |
+| Actions    | > 80%              |
+| Hooks      | > 80%              |
+| Components | > 70%              |
+| E2E        | Parcours critiques |
 
 ---
 
@@ -603,12 +603,12 @@ pnpm test:e2e:ui       # Interface Playwright
 
 ### 10.1 Environnements
 
-| Environnement | URL | Branch |
-|---------------|-----|--------|
-| Development | localhost:3000 | feature/* |
-| Preview | pr-*.vercel.app | PR |
-| Staging | staging.probook.fr | dev |
-| Production | probook.fr | main |
+| Environnement | URL                | Branch     |
+| ------------- | ------------------ | ---------- |
+| Development   | localhost:3000     | feature/\* |
+| Preview       | pr-\*.vercel.app   | PR         |
+| Staging       | staging.probook.fr | dev        |
+| Production    | probook.fr         | main       |
 
 ### 10.2 CI/CD Pipeline
 
@@ -635,6 +635,7 @@ Push → Lint → TypeCheck → Tests Unit → Tests E2E → Build → Deploy
 ## Changelog
 
 ### Version 1.0 (Janvier 2026)
+
 - Setup initial du projet
 - Configuration Next.js 16 + TypeScript strict
 - Configuration tests (Vitest + Playwright)

@@ -112,9 +112,7 @@ export interface TenantDomain {
 // Types Action Results
 // ============================================
 
-export type ActionResult<T = void> =
-  | { success: true; data: T }
-  | { success: false; error: string };
+export type ActionResult<T = void> = { success: true; data: T } | { success: false; error: string };
 
 // ============================================
 // Types Métier (communs à tous les tenants)
