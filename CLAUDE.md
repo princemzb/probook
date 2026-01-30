@@ -12,10 +12,19 @@ Ce projet s'inspire d'Aureluz mais est **totalement indépendant**.
 **OBLIGATOIRE** : Avant de commencer une nouvelle fonctionnalité ou correction :
 
 1. **Se réapproprier le contexte** : Lire `ARCHITECTURE.md` et les docs pertinentes dans `docs/`
-2. **Reformuler** ce qui a été compris de la demande
-3. **Lister** les fichiers qui seront impactés
-4. **Présenter le plan d'action** étape par étape
-5. **Attendre la validation** de l'utilisateur avant de coder
+2. **Analyser les patterns existants** : Regarder comment une feature similaire est implémentée ET testée
+   - Ex: Si j'implémente "appointments", regarder comment "clients" est fait
+   - Vérifier `tests/` ET `e2e/` pour le pattern de tests à reproduire
+3. **Reformuler** ce qui a été compris de la demande
+4. **Lister** les fichiers qui seront impactés (incluant les nouveaux tests)
+5. **Présenter le plan d'action** avec une todo list explicite incluant :
+   - [ ] Service + tests unitaires
+   - [ ] Actions + tests unitaires
+   - [ ] Composants UI
+   - [ ] Pages
+   - [ ] Tests E2E (nouveau fichier `e2e/<feature>.spec.ts`)
+   - [ ] Documentation
+6. **Attendre la validation** de l'utilisateur avant de coder
 
 Ne JAMAIS commencer à coder sans validation explicite du plan.
 
@@ -40,6 +49,11 @@ Ne JAMAIS commencer à coder sans validation explicite du plan.
 | **Composants** (`components/`) | Tests composants | `tests/components/<nom>.test.tsx` |
 | **Parcours utilisateur** | Tests E2E | `e2e/<feature>.spec.ts` |
 
+**IMPORTANT - Règle de parité** :
+- Si `clients` a `tests/services/clients.service.test.ts` → `appointments` doit avoir `tests/services/appointments.service.test.ts`
+- Si `clients` a `e2e/clients.spec.ts` → `appointments` doit avoir `e2e/appointments.spec.ts`
+- Toujours vérifier les tests existants pour une feature similaire et reproduire le pattern
+
 ### Quand écrire les tests
 
 1. **Avant ou pendant** l'implémentation (TDD recommandé)
@@ -62,20 +76,29 @@ BASE_URL=http://localhost:3003 pnpm exec playwright test e2e/ --project=chromium
 
 **OBLIGATOIRE** : Avant de considérer un développement comme terminé :
 
-### 1. Vérifier que les tests sont écrits
+### 1. Vérifier que les NOUVEAUX tests sont écrits
 
-- [ ] Tests unitaires pour la logique métier (services, actions, utils)
-- [ ] Tests E2E pour les parcours utilisateur impactés
+**Ne pas confondre "les tests passent" et "les tests sont écrits".**
+
+Pour chaque nouvelle feature :
+- [ ] **Tests unitaires CRÉÉS** : `tests/services/<feature>.test.ts` et/ou `tests/actions/<feature>.test.ts`
+- [ ] **Tests E2E CRÉÉS** : `e2e/<feature>.spec.ts` (un fichier par feature majeure)
+
+Checklist de vérification :
+```bash
+# Vérifier que les nouveaux fichiers de tests existent
+ls tests/services/appointments.service.test.ts  # Doit exister si appointments.service.ts existe
+ls e2e/appointments.spec.ts                      # Doit exister si feature appointments existe
+```
 
 ### 2. Exécuter tous les tests
 
 ```bash
 # Dans l'ordre :
-pnpm test:run                    # Tests unitaires
-pnpm test:integration            # Tests d'intégration (si disponible)
-BASE_URL=http://localhost:3003 pnpm exec playwright test e2e/ --project=chromium --headed --workers=1  # Tests E2E
-pnpm lint                        # Lint
-pnpm build                       # Build
+pnpm test:run      # Tests unitaires
+pnpm test:e2e      # Tests E2E (navigateur visible)
+pnpm lint          # Lint
+pnpm build         # Build
 ```
 
 ### 3. Critères de validation
@@ -88,22 +111,28 @@ En cas d'échec, corriger avant de proposer le commit.
 
 ## Tests E2E (Playwright)
 
-**IMPORTANT** : Toujours exécuter les tests E2E en mode **visible** (`--headed`) pour observer le comportement réel.
+**IMPORTANT** : Toujours utiliser les scripts npm pour exécuter les tests E2E. Ils incluent automatiquement `--headed` pour observer le comportement réel.
 
 ### Commandes
 
 ```bash
-# Commande standard (mode visible, un seul navigateur pour mieux observer)
-BASE_URL=http://localhost:3003 pnpm exec playwright test e2e/ --project=chromium --headed --workers=1
+# Commande standard (mode visible, un seul navigateur)
+pnpm test:e2e
+
+# Un fichier spécifique
+pnpm test:e2e e2e/appointments.spec.ts
 
 # Mode ralenti pour mieux observer (500ms entre chaque action)
-BASE_URL=http://localhost:3003 pnpm exec playwright test e2e/ --project=chromium --headed --workers=1 --slow-mo=500
+pnpm test:e2e -- --slow-mo=500
 
 # Mode debug (pause entre chaque étape)
-BASE_URL=http://localhost:3003 pnpm exec playwright test e2e/ --debug
+pnpm test:e2e -- --debug
 
 # Interface UI interactive
-BASE_URL=http://localhost:3003 pnpm exec playwright test --ui
+pnpm test:e2e:ui
+
+# Mode CI (sans navigateur visible, pour CI/CD uniquement)
+pnpm test:e2e:ci
 ```
 
 ### Prérequis
@@ -115,11 +144,15 @@ BASE_URL=http://localhost:3003 pnpm exec playwright test --ui
 
 ```
 e2e/
-├── auth.spec.ts        # Authentification (login, register, navigation)
-├── onboarding.spec.ts  # Parcours onboarding complet
-├── dashboard.spec.ts   # Dashboard admin (stats, sidebar, actions)
-└── <feature>.spec.ts   # Un fichier par fonctionnalité majeure
+├── auth.spec.ts         # Authentification (login, register, navigation)
+├── onboarding.spec.ts   # Parcours onboarding complet
+├── dashboard.spec.ts    # Dashboard admin (stats, sidebar, actions)
+├── clients.spec.ts      # CRUD clients (liste, création, édition, suppression)
+├── appointments.spec.ts # CRUD rendez-vous (liste, création, édition, suppression)
+└── <feature>.spec.ts    # Un fichier par fonctionnalité majeure
 ```
+
+**Règle** : Chaque feature avec des pages CRUD (`/admin/<feature>`) doit avoir son fichier `e2e/<feature>.spec.ts`.
 
 ### Convention de nommage
 

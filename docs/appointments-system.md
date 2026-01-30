@@ -316,9 +316,31 @@ Pour ajouter des RDV récurrents :
 # Tests unitaires (service + actions)
 pnpm test:run
 
+# Tests E2E (Playwright) - nécessite serveur dev actif
+pnpm test:e2e e2e/appointments.spec.ts
+
 # Vérification build
 pnpm build
 ```
+
+### Tests E2E couverts (`e2e/appointments.spec.ts`)
+
+| Test | Description |
+|------|-------------|
+| affiche la page de liste des rendez-vous vide | Vérifie l'affichage initial sans données |
+| navigue vers la page de création de rendez-vous | Navigation vers `/admin/rdv/nouveau` |
+| affiche le formulaire de création avec tous les champs | Tous les champs sont visibles |
+| validation des champs obligatoires | Validation HTML5 sur le nom client |
+| crée un nouveau rendez-vous avec succès | Création complète avec client, date, service |
+| affiche le rendez-vous créé dans la liste | Vérification que le RDV apparaît |
+| filtre par statut fonctionne | Filtrage "En attente" vs "Confirmé" |
+| change le statut d'un rendez-vous depuis la liste | Changement de statut inline |
+| ouvre la page de détail du rendez-vous | Navigation vers la page de détail |
+| navigue vers la page d'édition du rendez-vous | Accès au formulaire d'édition |
+| met à jour un rendez-vous avec succès | Modification du type de service |
+| recherche de rendez-vous fonctionne | Recherche par nom client |
+| affiche un message si aucun résultat de recherche | Message "Aucun rendez-vous ne correspond" |
+| supprime un rendez-vous avec confirmation | Modal de confirmation + suppression |
 
 ### Schéma base de données
 
