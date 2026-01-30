@@ -39,7 +39,7 @@ export default async function OnboardingPage() {
   const professionsByCategory = await getProfessionsByCategory();
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <OnboardingWizard
         professionsByCategory={professionsByCategory}
         userEmail={user.email || ''}

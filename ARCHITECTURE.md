@@ -634,6 +634,28 @@ Push → Lint → TypeCheck → Tests Unit → Tests E2E → Build → Deploy
 
 ## Changelog
 
+### Version 1.3 (Janvier 2026) - Design System "Refined Craft"
+
+- **Design System** : Nouvelle identité visuelle premium
+  - Typographie : Playfair Display (titres) + DM Sans (corps)
+  - Palette : Gold (accent) + Slate (neutres) + couleurs sémantiques
+  - Tokens CSS : radius, shadows, timing, easing
+- **Composants UI refondus** :
+  - Button : variants (primary, secondary, outline, ghost, destructive, success), leftIcon/rightIcon
+  - Card : variants (default, elevated, interactive, outlined)
+  - Input : sizes (sm, md, lg), icons, hints, error states
+  - Label : indicateur required
+  - Textarea : hints, error states
+  - Alert : icônes automatiques par variant
+- **Pages refondues** :
+  - Auth (login, register, forgot-password) : layout split-screen
+  - Dashboard admin : cards stats, quick actions
+  - Sidebar admin : sections, mobile support, icônes SVG
+  - Clients (liste, formulaire, détail, modification)
+  - Onboarding : progress bar animée
+- **Animations** : fadeIn, fadeInUp, scaleIn, stagger pour listes
+- **Documentation** : docs/design-system.md
+
 ### Version 1.2 (Janvier 2026) - Phase 2 : Auth & Onboarding
 
 - **Authentification** : Pages login, register, forgot-password avec Supabase Auth

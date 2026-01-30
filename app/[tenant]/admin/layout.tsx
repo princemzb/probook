@@ -7,7 +7,6 @@ import { createClient } from '@/lib/supabase/server';
 
 import { AdminSidebar } from './admin-sidebar';
 
-// Type pour le résultat d'accès
 interface TenantAccess {
   role: 'owner' | 'admin' | 'staff';
 }
@@ -24,20 +23,16 @@ export default async function AdminLayout({
   const { tenant: tenantSlug } = await params;
   const user = await getCurrentUser();
 
-  // Rediriger vers login si non connecté
   if (!user) {
     redirect('/auth/login');
   }
 
-  // Récupérer le tenant
   const tenant = await getTenantBySlug(tenantSlug);
 
-  // Vérifier que le tenant existe
   if (!tenant) {
     redirect('/onboarding');
   }
 
-  // Vérifier que l'utilisateur a accès à ce tenant
   const supabase = await createClient();
   const { data: accessData } = await supabase
     .from('tenant_users')
@@ -55,10 +50,12 @@ export default async function AdminLayout({
 
   return (
     <TenantProvider tenant={tenant}>
-      <div className="flex h-screen bg-gray-50">
+      <div className="flex h-screen bg-background">
         <AdminSidebar tenant={tenant} userRole={access.role} />
         <main className="flex-1 overflow-auto">
-          <div className="p-6">{children}</div>
+          <div className="min-h-full p-6 lg:p-8">
+            {children}
+          </div>
         </main>
       </div>
     </TenantProvider>

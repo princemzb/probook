@@ -2,20 +2,26 @@ import { Suspense } from 'react';
 
 import { LoginForm } from './login-form';
 
-function LoginFormFallback() {
+function LoginFormSkeleton() {
   return (
-    <div className="w-full max-w-md animate-pulse">
-      <div className="h-96 rounded-lg bg-gray-200" />
+    <div className="space-y-6 animate-pulse">
+      <div className="space-y-2">
+        <div className="h-8 w-32 bg-muted rounded-lg" />
+        <div className="h-5 w-48 bg-muted rounded" />
+      </div>
+      <div className="space-y-4">
+        <div className="h-11 bg-muted rounded-[var(--radius-md)]" />
+        <div className="h-11 bg-muted rounded-[var(--radius-md)]" />
+        <div className="h-11 bg-muted rounded-[var(--radius-md)]" />
+      </div>
     </div>
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
-      <Suspense fallback={<LoginFormFallback />}>
-        <LoginForm />
-      </Suspense>
-    </div>
+    <Suspense fallback={<LoginFormSkeleton />}>
+      <LoginForm />
+    </Suspense>
   );
 }
