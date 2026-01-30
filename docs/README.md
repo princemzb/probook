@@ -10,6 +10,7 @@ Index de la documentation technique du projet ProBook.
 | [onboarding-system.md](./onboarding-system.md) | Wizard d'onboarding et création de tenant |
 | [middleware-routing.md](./middleware-routing.md) | Middleware, protection des routes et résolution tenant |
 | [clients-system.md](./clients-system.md) | Gestion des clients (CRUD, recherche, multi-tenant) |
+| [appointments-system.md](./appointments-system.md) | Gestion des rendez-vous (agenda, filtres, disponibilité) |
 | [design-system.md](./design-system.md) | Design system "Refined Craft" (composants UI, tokens, animations) |
 
 ## Architecture Générale

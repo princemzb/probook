@@ -634,6 +634,28 @@ Push → Lint → TypeCheck → Tests Unit → Tests E2E → Build → Deploy
 
 ## Changelog
 
+### Version 1.4 (Janvier 2026) - Phase 4 : Agenda & Rendez-vous
+
+- **Service Appointments** (`lib/services/appointments.service.ts`) :
+  - CRUD complet avec isolation multi-tenant
+  - Filtres : recherche, statut, plage de dates, client
+  - Vérification de disponibilité des créneaux
+  - Statistiques par statut
+- **Server Actions** (`lib/actions/appointments.actions.ts`) :
+  - 11 actions : getAppointments, getAppointment, getUpcoming, getByDate, getByDateRange, getClient, create, update, updateStatus, delete, countByStatus
+  - Validation de disponibilité avant création/modification
+- **Pages Admin** :
+  - `/rdv` : Liste avec filtres et pagination
+  - `/rdv/nouveau` : Création avec recherche client
+  - `/rdv/[id]` : Détail du rendez-vous
+  - `/rdv/[id]/modifier` : Modification
+- **Composants** :
+  - `AppointmentForm` : Formulaire avec recherche client autocomplete
+  - `AppointmentsList` : Liste avec filtres, changement de statut inline
+  - `AppointmentStatusBadge` : Badge coloré par statut
+  - `DeleteAppointmentButton` : Suppression avec confirmation
+- **Documentation** : `docs/appointments-system.md`
+
 ### Version 1.3 (Janvier 2026) - Design System "Refined Craft"
 
 - **Design System** : Nouvelle identité visuelle premium
